@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171717">
+
+<title>La Esquina | Menú Digital</title>
+
+<style>
+:root {
+    --primary: #d94b27;
+    --dark: #171717;
+    --background: #f7f6f3;
+    --card: #ffffff;
+    --text: #242424;
+    --muted: #777777;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+/* ENCABEZADO */
+
+.header {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 28px 15px 24px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.header p {
+    margin-top: 7px;
+    font-size: 13px;
+    color: #c5c5c5;
+}
+
+/* NAVEGACIÓN */
+
+.nav-container {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    border-bottom: 1px solid #e8e8e8;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 9px;
+    padding: 13px 15px;
+    scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+    display: none;
+}
+
+.nav a {
+    flex-shrink: 0;
+    text-decoration: none;
+    color: #555;
+    background: #f1f1f1;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.nav a:hover,
+.nav a:focus {
+    background: var(--primary);
+    color: white;
+}
+
+/* CONTENIDO */
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px 15px 50px;
+}
+
+.welcome {
+    padding: 20px 5px 25px;
+}
+
+.welcome h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* CATEGORÍAS */
+
+.category {
+    padding-top: 20px;
+    margin-bottom: 35px;
+    scroll-margin-top: 85px;
+}
+
+.category-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    padding-left: 3px;
+}
+
+.category-title::after {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 4px;
+    background: var(--primary);
+    margin-top: 8px;
+    border-radius: 5px;
+}
+
+/* PRODUCTOS */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.product {
+    background: var(--card);
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.045);
+}
+
+/* ESPACIO RESERVADO PARA FOTOGRAFÍAS */
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 1.45 / 1;
+    background: #e9e7e2;
+}
+
+/* INFORMACIÓN */
+
+.product-info {
+    padding: 13px;
+}
+
+.product-name {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.product-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+    min-height: 34px;
+}
+
+.product-price {
+    display: block;
+    margin-top: 11px;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--primary);
+}
+
+/* PIE DE PÁGINA */
+
+.footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.footer h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.footer p {
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.footer .brand {
+    margin-top: 18px;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 380px) {
+    .products {
+        gap: 9px;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .product-name {
+        font-size: 13px;
+    }
+
+    .product-description {
+        font-size: 11px;
+    }
+
+    .product-price {
+        font-size: 14px;
+    }
+}
+
+/* PANTALLAS GRANDES */
+
+@media (min-width: 650px) {
+    .products {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .container {
+        padding-top: 30px;
+    }
+
+    .logo {
+        font-size: 34px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header class="header">
+    <div class="logo">LA ESQUINA</div>
+    <p>Sandwichería · Menú digital</p>
+</header>
+
+<!-- CATEGORÍAS -->
+
+<div class="nav-container">
+    <nav class="nav">
+        <a href="#hamburguesas">Hamburguesas</a>
+        <a href="#ases">Ases</a>
+        <a href="#completos">Completos</a>
+        <a href="#sandwiches">Sándwiches</a>
+        <a href="#papas">Papas</a>
+        <a href="#bebestibles">Bebestibles</a>
+    </nav>
+</div>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>¡Bienvenido!</h2>
+        <p>
+            Descubre nuestro menú y encuentra tu próximo favorito.
+            Todos nuestros productos preparados al momento.
+        </p>
+    </section>
+
+    <!-- HAMBURGUESAS -->
+
+    <section class="category" id="hamburguesas">
+        <h2 class="category-title">🍔 Hamburguesas</h2>
+
+        <div class="products">
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Hamburguesa clásica</h3>
+                    <p class="product-description">
+                        Carne, queso, lechuga, tomate y salsa especial.
+                    </p>
+                    <span class="product-price">$4.990</span>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Doble cheese</h3>
+                    <p class="product-description">
+                        Doble carne, doble queso y salsa de la casa.
+                    </p>
+                    <span class="product-price">$6.490</span>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Hamburguesa BBQ</h3>
+                    <p class="product-description">
+                        Carne, queso cheddar, tocino y salsa BBQ.
+                    </p>
+                    <span class="product-price">$5.990</span>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Hamburguesa italiana</h3>
+                    <p class="product-description">
+                        Carne, palta, tomate y mayonesa.
+                    </p>
+                    <span class="product-price">$5.490</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ASES -->
+
+    <section class="category" id="ases">
+        <h2 class="category-title">🥖 Ases</h2>
+
+        <div class="products">
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">As italiano</h3>
+                    <p class="product-description">
+                        Carne, palta, tomate y mayonesa.
+                    </p>
+                    <span class="product-price">$3.990</span>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">As completo</h3>
+                    <p class="product-description">
+                        Carne, tomate, chucrut y mayonesa.
+                    </p>
+                    <span class="product-price">$3.790</span>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">As dinámico</h3>
+                    <p class="product-description">
+                        Carne, tomate, palta y americana.
+                    </p>
+                    <span class="product-price">$4.290</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- COMPLETOS -->
+
+    <section class="category" id="completos">
+        <h2 class="category-title">🌭 Completos</h2>
+
+        <div class="products">
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Completo italiano</h3>
+                    <p class="product-description">
+                        Tomate, palta y mayonesa.
+                    </p>
+                    <span class="product-price">$2.990</span>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Completo dinámico</h3>
+                    <p class="product-description">
+                        Tomate, palta, americana y salsa.
+                    </p>
+                    <span class="product-price">$3.490</span>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Completo clásico</h3>
+                    <p class="product-description">
+                        Chucrut, tomate y mayonesa.
+                    </p>
+                    <span class="product-price">$2.790</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- SANDWICHES -->
+
+    <section class="category" id="sandwiches">
+        <h2 class="category-title">🥪 Sándwiches</h2>
+
+        <div class="products">
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Barros Luco</h3>
+                    <p class="product-description">
+                        Carne a la plancha y queso fundido.
+                    </p>
+                    <span class="product-price">$4.990</span>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Chacarero</h3>
+                    <p class="product-description">
+                        Carne, tomate, porotos verdes y ají.
+                    </p>
+                    <span class="product-price">$5.490</span>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Ave mayo</h3>
+                    <p class="product-description">
+                        Pollo desmenuzado y mayonesa.
+                    </p>
+                    <span class="product-price">$4.490</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- PAPAS -->
+
+    <section class="category" id="papas">
+        <h2 class="category-title">🍟 Papas fritas</h2>
+
+        <div class="products">
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Papas pequeñas</h3>
+                    <p class="product-description">
+                        Porción individual de papas fritas.
+                    </p>
+                    <span class="product-price">$2.490</span>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Papas cheddar</h3>
+                    <p class="product-description">
+                        Papas fritas con queso cheddar.
+                    </p>
+                    <span class="product-price">$3.990</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- BEBESTIBLES -->
+
+    <section class="category" id="bebestibles">
+        <h2 class="category-title">🥤 Bebestibles</h2>
+
+        <div class="products">
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Bebida lata</h3>
+                    <p class="product-description">
+                        Variedades de bebidas de 350 ml.
+                    </p>
+                    <span class="product-price">$1.500</span>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Jugo natural</h3>
+                    <p class="product-description">
+                        Jugo natural de fruta.
+                    </p>
+                    <span class="product-price">$2.500</span>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Agua mineral</h3>
+                    <p class="product-description">
+                        Agua mineral con o sin gas.
+                    </p>
+                    <span class="product-price">$1.200</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+
+<footer class="footer">
+    <h3>LA ESQUINA</h3>
+    <p>Gracias por preferirnos.</p>
+    <p>Consulta disponibilidad y horarios en nuestro local.</p>
+
+    <div class="brand">
+        MENÚ DIGITAL · NOVAT
+    </div>
+</footer>
+
+</body>
+</html>
